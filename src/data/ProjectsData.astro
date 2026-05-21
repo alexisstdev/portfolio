@@ -75,6 +75,7 @@ export const PROJECTS: ProjectItem[] = [
       "/projects/rapimex/list.png",
       "/projects/rapimex/phone-list-packages.png",
       "/projects/rapimex/phone-scan.png",
+      "/projects/rapimex/transparent-phone-scan.png",
     ],
     description:
       "B2B logistics platform that centralizes shipping and parcel operations, replacing Excel/WhatsApp workflows with automated shipping label generation, shipment tracking, bulk Excel uploads, and integrations with multiple carriers.",
@@ -144,6 +145,51 @@ export const PROJECTS: ProjectItem[] = [
     <p>SOIA+ delivers an 85% reduction in query time while processing over 10,000 daily queries with 98% customer satisfaction, making it the go-to solution for customs operations in Mexico.</p>`,
   },
   {
+    title: "Dos Print Manager",
+    id: "dosprint-manager",
+    category: "Fullstack Application",
+    preview: "/projects/dosprint/preview.webp",
+    images: ["/projects/dosprint/preview.webp"],
+    description:
+      "A comprehensive management system for Dos Print, a company dedicated to renting printers to other businesses, the software tracks all aspects of printer rentals and maintenance.",
+    tags: [
+      "TypeScript",
+      "NodeJS",
+      "Express",
+      "React",
+      "MySQL",
+      "Redux",
+      "RTK Query",
+      "Chakra UI",
+      "JWT",
+      "Web Sockets",
+      "Cron Jobs",
+    ],
+    mainTags: ["TypeScript", "NodeJS", "Express", "React", "MySQL"],
+    longDescription: `<p>Dos Print Manager is a fullstack application designed to manage and streamline the operations of companies that rent printers to other businesses. It provides a robust and efficient system for tracking and managing various aspects of printer rentals.</p>
+    <p>The application offers a centralized control system like a dashboard, enabling detailed administration of all aspects of the software. Built with a robust tech stack including TypeScript, NodeJS, Express, and React, it guarantees a seamless user experience and efficient backend operations.</p>`,
+  },
+  {
+    title: "SOIA Query Module",
+    id: "soia",
+    category: "Fullstack Application",
+    preview: "/projects/soia/preview.webp",
+    videos: ["/projects/soia/1.mp4", "/projects/soia/2.mp4"],
+    description:
+      "Developed a highly efficient solution for automating and parallelizing multiple SOIA queries, enabling seamless batch processing of thousands of records.",
+    tags: ["NodeJS", "Redis", "BullMQ", "TypeScript", "React"],
+    mainTags: ["NodeJS", "Redis", "BullMQ", "TypeScript", "React"],
+    longDescription: `
+  <p>This software solution is designed to automate and streamline large-scale queries within the SOIA system.</p>
+  <p><strong>What is SOIA?</strong> The Sistema de Operación Integral Aduanera (SOIA) is a centralized platform managed by Mexican customs authorities to facilitate and monitor import/export operations. It provides access to customs-related information, including shipment statuses, pedimento details, container tracking, and more.</p>
+  <p>The module addresses a critical pain point for companies relying on the SOIA system: inefficiency and lack of scalability. The existing manual query process is often slow, tedious, and limited to one record at a time, making it impractical for managing large datasets or frequent requests.</p>
+  <p>To overcome these challenges, this solution leverages automated scraping to extract and process data from the SOIA system efficiently.</p>
+  <p>Previously, manually querying a dataset of 100 records could take nearly 2 hours of continuous effort. With this solution, thousands of queries can be processed in minutes, operating seamlessly in the background and saving hundreds of hours of manual work.</p>
+  <h2 style="margin-top: 40px;">The second video represents the old manual process</h2>
+  `,
+  },
+
+  {
     title: "Agencia Aduanal Tebar",
     id: "aatebar",
     category: "Fullstack Application",
@@ -170,51 +216,6 @@ export const PROJECTS: ProjectItem[] = [
     longDescription: `<p>Fullstack application built to simplify the process of collecting client data and documents for customs services. The platform enables clients to upload required documentation, specify their operation type (import/export), and select desired services, ensuring a seamless workflow.</p>
     <p>Clients can attach critical files such as identification, fiscal certificates, and custom forms, which are securely stored and forwarded to the email address associated with Tebar account.</p>
     <p>This solution enhances the client experience by providing a centralized and efficient platform for their customs requirements.</p>`,
-  },
-  {
-    title: "SOIA Query Module",
-    id: "soia",
-    category: "Fullstack Application",
-    preview: "/projects/soia/preview.webp",
-    videos: ["/projects/soia/1.mp4", "/projects/soia/2.mp4"],
-    description:
-      "Developed a highly efficient solution for automating and parallelizing multiple SOIA queries, enabling seamless batch processing of thousands of records.",
-    tags: ["NodeJS", "Redis", "BullMQ", "TypeScript", "React"],
-    mainTags: ["NodeJS", "Redis", "BullMQ", "TypeScript", "React"],
-    longDescription: `
-  <p>This software solution is designed to automate and streamline large-scale queries within the SOIA system.</p>
-  <p><strong>What is SOIA?</strong> The Sistema de Operación Integral Aduanera (SOIA) is a centralized platform managed by Mexican customs authorities to facilitate and monitor import/export operations. It provides access to customs-related information, including shipment statuses, pedimento details, container tracking, and more.</p>
-  <p>The module addresses a critical pain point for companies relying on the SOIA system: inefficiency and lack of scalability. The existing manual query process is often slow, tedious, and limited to one record at a time, making it impractical for managing large datasets or frequent requests.</p>
-  <p>To overcome these challenges, this solution leverages automated scraping to extract and process data from the SOIA system efficiently.</p>
-  <p>Previously, manually querying a dataset of 100 records could take nearly 2 hours of continuous effort. With this solution, thousands of queries can be processed in minutes, operating seamlessly in the background and saving hundreds of hours of manual work.</p>
-  <h2 style="margin-top: 40px;">The second video represents the old manual process</h2>
-  `,
-  },
-
-  {
-    title: "Dos Print Manager",
-    id: "dosprint-manager",
-    category: "Fullstack Application",
-    preview: "/projects/dosprint/preview.webp",
-    images: ["/projects/dosprint/preview.webp"],
-    description:
-      "A comprehensive management system for Dos Print, a company dedicated to renting printers to other businesses, the software tracks all aspects of printer rentals and maintenance.",
-    tags: [
-      "TypeScript",
-      "NodeJS",
-      "Express",
-      "React",
-      "MySQL",
-      "Redux",
-      "RTK Query",
-      "Chakra UI",
-      "JWT",
-      "Web Sockets",
-      "Cron Jobs",
-    ],
-    mainTags: ["TypeScript", "NodeJS", "Express", "React", "MySQL"],
-    longDescription: `<p>Dos Print Manager is a fullstack application designed to manage and streamline the operations of companies that rent printers to other businesses. It provides a robust and efficient system for tracking and managing various aspects of printer rentals.</p>
-    <p>The application offers a centralized control system like a dashboard, enabling detailed administration of all aspects of the software. Built with a robust tech stack including TypeScript, NodeJS, Express, and React, it guarantees a seamless user experience and efficient backend operations.</p>`,
   },
   {
     title: "Clinic Management App",
@@ -289,11 +290,7 @@ export const PROJECTS: ProjectItem[] = [
     id: "alexisai",
     category: "Fullstack Application",
     preview: "/projects/alexis-ai/preview.webp",
-    images: [
-      "/projects/alexis-ai/preview.webp",
-      "/projects/alexis-ai/1.png",
-      "/projects/alexis-ai/2.png",
-    ],
+    images: ["/projects/alexis-ai/preview.webp", "/projects/alexis-ai/2.png"],
     description: "A tool for generate and share unique images with DALL-E.",
     tags: ["React", "Node.js", "Express", "MongoDB", "DALL-E"],
     mainTags: ["React", "Node.js", "Express", "MongoDB"],
@@ -307,7 +304,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Weather App",
     id: "weatherapp",
     category: "Frontend Application",
-    images: ["/projects/weatherapp/preview.webp", "/projects/weatherapp/1.png"],
+    images: ["/projects/weatherapp/preview.webp"],
     preview: "/projects/weatherapp/preview.webp",
     github: "https://github.com/alexisstdev/weather-app",
     live: "https://weatherst.vercel.app/",
