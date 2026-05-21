@@ -1,22 +1,22 @@
 ---
-import { EXPERIENCE_ITEMS } from '../data/ExperienceItems';
-import SectionContainer from './SectionContainer.astro';
+import { EXPERIENCE_ITEMS } from "../data/ExperienceItems";
+import SectionContainer from "./SectionContainer.astro";
 ---
 
-<SectionContainer title='Work Experience' id='experience'>
+<SectionContainer title="Work Experience" id="experience">
   {
     EXPERIENCE_ITEMS.map((item) => {
       return (
         <article>
-          <div class='info'>
+          <div class="info">
             <h1>{item.title}</h1>
-            <p class='role'>{item.role}</p>
-            <p class='time'>{item.time}</p>
+            <p class="role">{item.role}</p>
+            <p class="time">{item.time}</p>
           </div>
-          <div class='details'>
+          <div class="details">
             <p>{item.description}</p>
-            <h3 class='tech-tags'>Tech Stack</h3>
-            <p>{item.techStack.join(', ') + '.'}</p>
+            <h3 class="tech-tags">Tech Stack</h3>
+            <p>{item.techStack.join(", ") + "."}</p>
             <hr />
           </div>
         </article>
@@ -70,6 +70,8 @@ import SectionContainer from './SectionContainer.astro';
   .time {
     font-size: var(--text-xs);
     margin-top: 0;
+  }
+
   }
 
   @media only screen and (max-width: 768px) {

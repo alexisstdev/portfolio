@@ -39,7 +39,7 @@ export const TECH_ITEMS: TechItem[] = [
 	},
 	{
 		title: "Node.js",
-		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=node.js&logoColor=c2cbd7",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=nodedotjs&logoColor=c2cbd7",
 		category: "technology",
 	},
 	{
@@ -72,7 +72,6 @@ export const TECH_ITEMS: TechItem[] = [
 		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=astro&logoColor=c2cbd7",
 		category: "technology",
 	},
-
 	{
 		title: "Redis",
 		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=redis&logoColor=c2cbd7",
@@ -80,18 +79,17 @@ export const TECH_ITEMS: TechItem[] = [
 	},
 	{
 		title: "GitHub Actions",
-		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=github-actions&logoColor=c2cbd7",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=githubactions&logoColor=c2cbd7",
 		category: "technology",
 	},
 	{
 		title: "JWT",
-		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=json-web-tokens&logoColor=c2cbd7",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=jsonwebtokens&logoColor=c2cbd7",
 		category: "technology",
 	},
-
 	{
 		title: "AWS",
-		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=amazon-s3&logoColor=c2cbd7",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=amazons3&logoColor=c2cbd7",
 		category: "other",
 	},
 	{
@@ -106,7 +104,7 @@ export const TECH_ITEMS: TechItem[] = [
 	},
 	{
 		title: "Session Auth",
-		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=keeweb&logoColor=c2cbd7",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=auth0&logoColor=c2cbd7",
 		category: "technology",
 	},
 	{
@@ -123,5 +121,45 @@ export const TECH_ITEMS: TechItem[] = [
 		title: "Data Structures",
 		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=graphql&logoColor=c2cbd7",
 		category: "other",
+	},
+	{
+		title: "NestJS",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=nestjs&logoColor=c2cbd7",
+		category: "technology",
+	},
+	{
+		title: "PostgreSQL",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=postgresql&logoColor=c2cbd7",
+		category: "technology",
+	},
+	{
+		title: "Prisma",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=prisma&logoColor=c2cbd7",
+		category: "technology",
+	},
+	{
+		title: "Stripe",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=stripe&logoColor=c2cbd7",
+		category: "other",
+	},
+	{
+		title: "Twilio",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=twilio&logoColor=c2cbd7",
+		category: "other",
+	},
+	{
+		title: "Google Maps API",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=googlemaps&logoColor=c2cbd7",
+		category: "other",
+	},
+	{
+		title: "NextJS",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=nextdotjs&logoColor=c2cbd7",
+		category: "technology",
+	},
+	{
+		title: "SQL Server",
+		icon: "https://img.shields.io/badge/-141921?style=flat-square&logo=microsoftsqlserver&logoColor=c2cbd7",
+		category: "technology",
 	},
 ];

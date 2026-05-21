@@ -3,6 +3,112 @@ import type { ProjectItem } from "../types/types";
 
 export const PROJECTS: ProjectItem[] = [
   {
+    title: "Mythril - TMS Platform",
+    id: "mythril",
+    category: "SaaS Application",
+    preview: "/projects/mythril/preview-cropped.png",
+    images: [
+      "/projects/mythril/preview.png",
+      "/projects/mythril/driver-portal.png",
+      "/projects/mythril/in-transit.png",
+      "/projects/mythril/trip-form.png",
+      "/projects/mythril/cotizacion-terrestre-form.png",
+      "/projects/mythril/interfaz-web-docs.png",
+      "/projects/mythril/notificaciones.png",
+      "/projects/mythril/ubicaciones.png",
+    ],
+    description:
+      "TMS platform that centralizes ground and maritime logistics operations, fleet management, automated GPS tracking via Samsara, and CFDI invoicing with Carta Porte compliance for Mexican customs.",
+    tags: [
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "React",
+      "Next.js",
+      "PWA",
+      "Samsara API",
+      "FacturAPI",
+      "RBAC",
+      "BullMQ",
+      "Redis",
+      "Cloudflare R2",
+      "AI Expense OCR",
+      "Real-time GPS Tracking",
+      "Webhooks",
+      "Audit Logging",
+    ],
+    mainTags: [
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "React",
+      "Samsara API",
+      "FacturAPI",
+      "PWA",
+    ],
+    longDescription: `<p>Mythril is a comprehensive Transportation Management System (TMS) that centralizes all logistics operations for freight companies in Mexico. It replaces manual Excel/Email workflows with automated, auditable processes.</p>
+  <p>Core Modules:</p>
+  <ul>
+    <li>Trip Management: Full lifecycle from draft to completion with automated state transitions triggered by Samsara GPS webhooks (departure → in-transit → completed)</li>
+    <li>Fleet & Driver Catalogs: Tractors, trailers, dollies, and operators with document validation (SCT permits, insurance policies, federal licenses) and availability tracking</li>
+    <li>Ground & Maritime Quoting: Automated cost calculation (fuel, tolls, urea, overhead) with multi-currency support and PDF export</li>
+    <li>CFDI Invoicing + Carta Porte: Automated tax document generation via FacturAPI integration with full SAT compliance validation</li>
+    <li>AI-Powered Expense Capture: Drivers upload ticket photos via PWA; Gemini Vision extracts data (amount, issuer RFC, date) for admin review</li>
+    <li>Financial Settlements: Trip-level profit/loss calculation with utility traffic-light system (green/yellow/red)</li>
+    <li>Collections (CxC): Accounts receivable panel with PPD payment complement stamping and aging reports</li>
+  </ul>
+  <p>Key Integrations:</p>
+  <ul>
+    <li>Samsara: Real-time GPS tracking, automated route creation, geofence-based state transitions, odometer-based maintenance alerts, and driving behavior analytics</li>
+    <li>FacturAPI: CFDI draft → stamp → cancel pipeline with Carta Porte 3.0+ complement for Mexican tax compliance</li>
+  </ul>
+  <p>Architecture Highlights: RBAC, immutable audit logging, push notifications via PWA, background job processing with BullMQ, and document storage in Cloudflare R2.</p>`,
+  },
+  {
+    title: "Rapimex - B2B Logistics Platform",
+    id: "rapimex",
+    category: "Fullstack Application",
+    preview: "/projects/rapimex/preview-cropped.png",
+    images: [
+      "/projects/rapimex/preview.png",
+      "/projects/rapimex/dashboard.png",
+      "/projects/rapimex/list.png",
+      "/projects/rapimex/phone-list-packages.png",
+      "/projects/rapimex/phone-scan.png",
+    ],
+    description:
+      "B2B logistics platform that centralizes shipping and parcel operations, replacing Excel/WhatsApp workflows with automated shipping label generation, shipment tracking, bulk Excel uploads, and integrations with multiple carriers.",
+    tags: [
+      "NestJS",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "BullMQ",
+      "Redis",
+      "Stripe",
+      "Twilio",
+      "Google Maps API",
+      "PWA",
+      "RBAC",
+      "Excel Processing",
+      "Real-time Notifications",
+    ],
+    mainTags: ["NestJS", "React", "TypeScript", "PostgreSQL", "BullMQ"],
+    longDescription: `<p>B2B logistics platform designed to centralize and automate shipping and parcel operations that were previously managed manually using Excel and WhatsApp. The system allows companies to manage the entire shipment lifecycle from a single interface.</p>
+  <p><strong>Key Features:</strong></p>
+  <ul>
+    <li><strong>Smart Bulk Upload:</strong> Processing of customized Excel templates per client with permissive logic, automated alerts, and data normalization using the Sepomex catalog.</li>
+    <li><strong>Multi-Carrier Integration:</strong> Integration with multiple shipping providers (Logiboost, J&T Express) featuring real-time quoting and price-compared shipping label generation.</li>
+    <li><strong>Real-Time Tracking:</strong> End-to-end package tracking with barcode scanning, photo capture, and push notifications via PWA.</li>
+    <li><strong>Address Validation:</strong> Interactive map with a configurable PIN, QR export with links to Google Maps, and automated postal code validation.</li>
+    <li><strong>Automated Notifications:</strong> SMS/WhatsApp via Twilio and web push notifications for shipment status updates.</li>
+    <li><strong>Metrics Dashboard:</strong> Real-time analytics with metrics for label generation, provider analysis, and operational costs.</li>
+    <li><strong>RBAC:</strong>Role-based access control and configurable business rules.</li>
+  </ul>
+  <p>The system processes hundreds of records weekly, significantly reducing manual errors and improving operational efficiency in shipment management.</p>`,
+  },
+  {
     title: "SOIA+ - Consultas Aduaneras SaaS",
     id: "soiaplus",
     category: "SaaS Application",

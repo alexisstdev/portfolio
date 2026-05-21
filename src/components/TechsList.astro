@@ -16,7 +16,12 @@ const { title, items } = Astro.props;
     {
       items.map((tech) => (
         <div class="tech-item">
-          <img src={tech.icon} alt={tech.title} />
+          <img
+            src={tech.icon}
+            alt={tech.title}
+            loading="lazy"
+            decoding="async"
+          />
           <p>{tech.title}</p>
         </div>
       ))
