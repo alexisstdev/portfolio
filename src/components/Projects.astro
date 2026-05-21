@@ -34,8 +34,8 @@ import SectionContainer from "./SectionContainer.astro";
 <style>
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 120px;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 60px;
     grid-auto-flow: dense;
     gap: 1rem;
   }
@@ -56,50 +56,50 @@ import SectionContainer from "./SectionContainer.astro";
 
   /* Featured projects - larger */
   .projects-grid > article:nth-child(1) {
-    grid-column: span 2;
-    grid-row: span 4;
+    grid-column: span 4;
+    grid-row: span 6;
   }
 
   .projects-grid > article:nth-child(2) {
-    grid-column: span 1;
-    grid-row: span 5;
+    grid-column: span 2;
+    grid-row: span 8;
   }
 
   .projects-grid > article:nth-child(3) {
-    grid-column: span 2;
-    grid-row: span 3;
+    grid-column: span 3;
+    grid-row: span 7;
   }
 
   .projects-grid > article:nth-child(4) {
-    grid-column: span 2;
-    grid-row: span 4;
+    grid-column: span 4;
+    grid-row: span 6;
   }
 
   .projects-grid > article:nth-child(5) {
-    grid-column: span 1;
-    grid-row: span 4;
+    grid-column: span 3;
+    grid-row: span 5;
   }
 
   /* Medium projects */
   .projects-grid > article:nth-child(6) {
-    grid-column: span 1;
-    grid-row: span 3;
+    grid-column: span 2;
+    grid-row: span 6;
   }
 
   .projects-grid > article:nth-child(7) {
-    grid-column: span 1;
-    grid-row: span 3;
+    grid-column: span 4;
+    grid-row: span 4;
   }
 
   .projects-grid > article:nth-child(8) {
-    grid-column: span 1;
-    grid-row: span 3;
+    grid-column: span 2;
+    grid-row: span 4;
   }
 
   /* Smaller/older projects */
   .projects-grid > article:nth-child(9) {
-    grid-column: span 1;
-    grid-row: span 2;
+    grid-column: span 3;
+    grid-row: span 4;
   }
 
   .projects-grid > article:nth-child(10) {
@@ -108,8 +108,8 @@ import SectionContainer from "./SectionContainer.astro";
   }
 
   .projects-grid > article:nth-child(11) {
-    grid-column: span 1;
-    grid-row: span 2;
+    grid-column: span 3;
+    grid-row: span 4;
   }
 
   @media only screen and (max-width: 1024px) {
