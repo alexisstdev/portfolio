@@ -39,7 +39,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     start: { year: 2025, month: 3 },
     end: { year: 2026, month: 8 },
     description:
-      "B2B logistics platform that centralized shipping operations, replacing manual Excel/WhatsApp workflows. Features smart bulk parcel upload via Excel, multi-carrier integration for real-time quoting, and automated label generation. Includes a PWA with push notifications, barcode scanning, SMS/WhatsApp alerts via Twilio, and an admin metrics dashboard.",
+      "Built a B2B logistics platform that centralized shipping operations, replacing manual Excel/WhatsApp workflows. Delivered smart bulk parcel upload via Excel, multi-carrier integration for real-time quoting, and automated label generation. Also built a PWA with push notifications, barcode scanning, SMS/WhatsApp alerts via Twilio, and an admin metrics dashboard.",
     stack: ["NestJS", "React", "TypeScript", "PostgreSQL", "Prisma", "BullMQ", "Redis", "PWA", "Twilio", "Google Maps API", "Stripe", "RBAC", "Excel Processing", "Real-time Notifications"],
     projectId: "rapimex",
   },
