@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Alexis Sanmiguel",
   role: "Software engineer",
-  title: "Alexis Sanmiguel, software engineer",
+  title: "Alexis Sanmiguel",
   description:
     "Software engineer from Nuevo Laredo, Mexico, building B2B platforms for customs, freight and logistics operations.",
   email: "alexis@sanmiguel.dev",
