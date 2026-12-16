@@ -1,0 +1,55 @@
+---
+import Icon from "./Icon.astro";
+import { SECTION_IDS, SITE, SOCIAL_LINKS } from "../data/site";
+
+const strong = (text: string) => `<strong class="font-medium text-paper">${text}</strong>`;
+
+const SUMMARY = [
+  `${strong("3+ years of experience")} building scalable ${strong("B2B applications")} for customs, logistics, and operations. Specialized in ${strong("enterprise-grade architectures")} (multi-tenant, RBAC, CI/CD) with hands-on expertise in ${strong("cloud integrations")}.`,
+  `From ${strong("Nuevo Laredo, Tamaulipas, Mexico")}, I deliver ${strong("high-quality solutions")} that ${strong("automate complex workflows")} and improve operational efficiency across development stages.`,
+];
+---
+
+<section id="top" class="shell pt-20 pb-8 sm:pt-28 md:pb-12">
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+    <div>
+      <h1 class="text-4xl leading-[1.05] font-extrabold tracking-tight [font-stretch:120%] sm:text-6xl">
+        Hi, I'm Alexis Sanmiguel
+      </h1>
+
+      <h2 class="mt-5 text-xl font-medium text-paper [font-stretch:105%] sm:text-2xl">{SITE.role}</h2>
+
+      <div class="mt-9 flex flex-wrap items-center gap-3">
+        <a class="btn btn-primary" href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer">
+          View resume
+          <Icon name="external" class="size-4" />
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+
+        <a class="btn btn-quiet" href={`#${SECTION_IDS.contact}`}>Contact</a>
+
+        <div class="flex items-center gap-1 sm:ml-2">
+          {
+            SOCIAL_LINKS.map((link) => (
+              <a
+                class="grid size-11 place-items-center rounded-xl text-fog transition-colors hover:bg-deck hover:text-paper"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+              >
+                <Icon name={link.icon} class="size-6" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-[40rem] lg:pt-2">
+      {SUMMARY.map((paragraph, index) => (
+        <p class:list={["text-lg leading-relaxed text-fog", index > 0 && "mt-4"]} set:html={paragraph} />
+      ))}
+    </div>
+  </div>
+</section>

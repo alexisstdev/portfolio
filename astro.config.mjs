@@ -1,17 +1,19 @@
-import { defineConfig } from 'astro/config';
-import preact from '@astrojs/preact';
+// @ts-check
+import { defineConfig } from "astro/config";
+import vercel from "@astrojs/vercel";
+import tailwindcss from "@tailwindcss/vite";
 
-import vercel from '@astrojs/vercel/static';
-
-// https://astro.build/config
 export default defineConfig({
-  plugins: [preact()],
-  integrations: [preact()],
-  output: 'static',
+  site: "https://sanmiguel.dev",
+  output: "static",
   adapter: vercel({
-    webAnalytics: {
-      enabled: true,
-    },
-    imageService: true,
+    webAnalytics: { enabled: true },
   }),
+  prefetch: {
+    prefetchAll: false,
+    defaultStrategy: "hover",
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
 });

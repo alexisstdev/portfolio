@@ -1,0 +1,30 @@
+---
+import Section from "./Section.astro";
+import { SECTION_IDS } from "../data/site";
+import { SKILL_GROUPS } from "../data/skills";
+---
+
+<Section id={SECTION_IDS.skills} title="Skills">
+  <div class="grid gap-10">
+    {
+      SKILL_GROUPS.map((group) => (
+        <div>
+          <h3 class="text-lg font-bold [font-stretch:112%]">{group.title}</h3>
+
+          <ul class="mt-4 flex flex-wrap gap-x-2 gap-y-5">
+            {group.items.map((item) => (
+              <li class="flex w-24 flex-col items-center gap-2.5 text-center">
+                <span
+                  aria-hidden="true"
+                  class="block size-9 bg-fog"
+                  style={`mask: url(${item.icon}) center / contain no-repeat; -webkit-mask: url(${item.icon}) center / contain no-repeat`}
+                />
+                <span class="text-sm text-fog">{item.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

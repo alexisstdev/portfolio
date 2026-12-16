@@ -1,0 +1,17 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  class?: string;
+}
+
+const { id, title, class: className } = Astro.props;
+
+const headingId = `${id}-title`;
+---
+
+<section id={id} tabindex="-1" aria-labelledby={headingId} class:list={["shell py-14 md:py-20", className]}>
+  <h2 id={headingId} class="section-title mb-10 md:mb-12">{title}</h2>
+
+  <slot />
+</section>

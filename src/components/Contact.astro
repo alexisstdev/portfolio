@@ -1,172 +1,129 @@
 ---
-import IGithub from "../assets/icons/IGithub.astro";
-import ILinkedin from "../assets/icons/ILinkedin.astro";
-import IMail from "../assets/icons/IMail.astro";
-import SectionContainer from "./SectionContainer.astro";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import { SECTION_IDS, SITE, SOCIAL_LINKS } from "../data/site";
+
+const FIELDS = [
+  {
+    id: "contact-name",
+    name: "user_name",
+    label: "Name",
+    type: "text",
+    autocomplete: "name",
+    error: "Enter your name.",
+  },
+  {
+    id: "contact-email",
+    name: "user_email",
+    label: "Email",
+    type: "email",
+    autocomplete: "email",
+    error: "Enter an email address in the format you@example.com.",
+  },
+] as const;
+
+const CONTACT_LINKS = [
+  ...SOCIAL_LINKS.map((link) => ({ label: link.label, href: link.href, icon: link.icon })),
+  { label: "Email", href: `mailto:${SITE.email}`, icon: "mail" as const },
+];
+
+const inputClass =
+  "peer w-full rounded-xl border border-transparent bg-deck-raised px-4 py-3 text-paper transition-colors placeholder:text-fog/70 hover:border-rule focus:border-signal focus:outline-none user-invalid:border-danger";
 ---
 
-<SectionContainer id="contact" title="Contact me">
-  <div class="section">
-    <div class="info">
-      <p class="text">
-        Feel free to contact me any time. I will get back to you as soon as I
-        can!
+<Section id={SECTION_IDS.contact} title="Contact me" class="pb-24">
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:gap-16">
+    <div>
+      <p class="max-w-[38ch] text-lg leading-relaxed text-fog">
+        Feel free to contact me any time. I will get back to you as soon as I can!
       </p>
-      <div class="info-info">
-        <h3>Email</h3>
-        <p>alexis@sanmiguel.dev</p>
-      </div>
-      <nav class="social-links">
-        <a
-          href="https://github.com/alexisstdev"
-          target="_blank"
-          aria-label="Alexis GitHub Profile"
-        >
-          <IGithub />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/sanmigueldev/"
-          target="_blank"
-          aria-label="Alexis LinkedIn Profile"
-        >
-          <ILinkedin />
-        </a>
-        <a href="mailto:alexis@sanmiguel.dev" aria-label="Email Alexis">
-          <IMail />
-        </a>
-      </nav>
+
+      <h3 class="mt-8 font-medium text-paper">Email</h3>
+      <p class="mt-1">
+        <a href={`mailto:${SITE.email}`} class="text-fog transition-colors hover:text-paper">{SITE.email}</a>
+      </p>
+
+      <ul class="mt-6 flex items-center gap-2">
+        {
+          CONTACT_LINKS.map((link) => (
+            <li>
+              <a
+                class="grid size-11 place-items-center rounded-full text-paper transition-colors hover:bg-deck-raised hover:text-signal"
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                aria-label={link.label}
+              >
+                <Icon name={link.icon} class="size-6" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    <form class="form" id="contact-form">
-      <div class="form-group">
-        <input type="text" name="user_name" placeholder="Name" required />
-        <input type="email" name="user_email" placeholder="Email" required />
+
+    <form id="contact-form" class="grid gap-4" aria-labelledby="contact-form-title">
+      <h3 id="contact-form-title" class="visually-hidden">Send a message</h3>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          FIELDS.map((field) => (
+            <div class="grid content-start gap-2">
+              <label for={field.id} class="visually-hidden">
+                {field.label}
+              </label>
+              <input
+                id={field.id}
+                name={field.name}
+                type={field.type}
+                autocomplete={field.autocomplete}
+                placeholder={field.label}
+                required
+                class={inputClass}
+                data-error={`${field.id}-error`}
+              />
+              <p id={`${field.id}-error`} class="hidden items-start gap-1.5 text-sm text-danger peer-user-invalid:flex">
+                <span role="img" aria-label="Error">
+                  <Icon name="close" class="mt-0.5 size-4" />
+                </span>
+                {field.error}
+              </p>
+            </div>
+          ))
+        }
       </div>
-      <textarea name="message" placeholder="Message" required></textarea>
-      <button type="submit">Send</button>
+
+      <div class="grid gap-2">
+        <label for="contact-message" class="visually-hidden">Message</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          placeholder="Message"
+          required
+          minlength="10"
+          rows="6"
+          data-error="contact-message-error"
+          class={`${inputClass} field-sizing-content min-h-44 resize-y`}
+        ></textarea>
+        <p id="contact-message-error" class="hidden items-start gap-1.5 text-sm text-danger peer-user-invalid:flex">
+          <span role="img" aria-label="Error">
+            <Icon name="close" class="mt-0.5 size-4" />
+          </span>
+          Write a message of at least 10 characters.
+        </p>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70">
+        <span data-submit-label>Send</span>
+      </button>
+
+      <p role="status" class="text-sm" data-form-status></p>
     </form>
   </div>
-</SectionContainer>
-
-<style>
-  .section {
-    display: flex;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .social-links {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  .info {
-    flex: 0.4;
-  }
-
-  .info > h2 {
-    font-size: var(--text-xl);
-  }
-
-  .info > h3 {
-    margin-bottom: 0;
-  }
-
-  .info-info > h3 {
-    font-weight: 400;
-    margin-top: 1rem;
-    font-size: var(--text-sm);
-  }
-
-  .info-info > p {
-    color: var(--text-secondary);
-    margin-top: 0.3rem;
-    font-size: var(--text-sm);
-  }
-  .text {
-    font-size: var(--text-sm);
-  }
-
-  .form {
-    flex: 0.6;
-    display: flex;
-    flex-direction: column;
-    gap: 1.3rem;
-  }
-
-  .form-group {
-    width: 100%;
-    display: flex;
-    gap: 1.3rem;
-  }
-
-  input,
-  textarea {
-    width: 100%;
-    padding-inline: 1rem;
-    padding-block: 0.5rem;
-    font-size: var(--text-sm);
-    border-radius: 0.6rem;
-    border: none;
-    background-color: var(--dark-secondary);
-    color: var(--text-secondary);
-    resize: none;
-    font-family: var(--font-family);
-  }
-
-  input::placeholder,
-  textarea::placeholder {
-    color: rgba(255, 255, 255, 0.432);
-  }
-
-  input:focus,
-  textarea:focus {
-    outline: 1px solid rgba(255, 255, 255, 0.5);
-  }
-
-  textarea {
-    height: 9rem;
-  }
-
-  button[type="submit"] {
-    background-color: var(--accent-color);
-    color: var(--bgcolor);
-    border: none;
-    border-radius: 7px;
-    width: 100%;
-    padding-block: 0.8rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-weight: 600;
-    background-color: var(--accent-color);
-    color: var(--bgcolor);
-  }
-
-  button[type="submit"]:hover {
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    opacity: 0.85;
-  }
-
-  @media screen and (max-width: 768px) {
-    .section {
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .form {
-      width: 100%;
-    }
-    .info {
-      width: 100%;
-    }
-    .form-group {
-      flex-direction: column;
-    }
-  }
-</style>
+</Section>
 
 <script>
-  import { handleFormSubmit } from "../utils/utils";
+  import { initContactForm } from "../scripts/contact-form";
 
-  handleFormSubmit();
+  initContactForm();
 </script>

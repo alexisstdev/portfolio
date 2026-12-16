@@ -1,0 +1,157 @@
+---
+import Icon from "./Icon.astro";
+
+const navButtonClass =
+  "grid size-11 shrink-0 place-items-center rounded-xl border border-rule bg-deck text-paper transition-colors hover:bg-deck-raised disabled:opacity-40";
+---
+
+<dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+  <div class="flex h-full flex-col gap-4 p-3 sm:p-6">
+    <div class="flex items-center justify-between gap-4">
+      <p class="text-sm text-fog tabular-nums" data-lightbox-counter></p>
+
+      <form method="dialog">
+        <button class={navButtonClass} aria-label="Close viewer" autofocus>
+          <Icon name="close" class="size-5" />
+        </button>
+      </form>
+    </div>
+
+    <figure class="flex min-h-0 flex-1 flex-col items-center justify-center gap-4">
+      <img class="max-h-full min-h-0 w-auto max-w-full rounded-lg object-contain" alt="" data-lightbox-image />
+      <figcaption id="lightbox-caption" class="text-center text-sm text-paper/90" data-lightbox-caption></figcaption>
+    </figure>
+
+    <div class="flex items-center justify-center gap-3">
+      <button type="button" class={navButtonClass} aria-label="Previous screenshot" data-lightbox-step="-1">
+        <Icon name="chevron-left" class="size-5" />
+      </button>
+      <button type="button" class={navButtonClass} aria-label="Next screenshot" data-lightbox-step="1">
+        <Icon name="chevron-right" class="size-5" />
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  .lightbox {
+    width: 100dvw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-paper);
+  }
+
+  .lightbox:modal {
+    overscroll-behavior: contain;
+  }
+
+  .lightbox::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(8 11 16 / 0.92);
+    backdrop-filter: blur(6px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox,
+    .lightbox::backdrop {
+      transition:
+        opacity 200ms ease-out,
+        display 200ms allow-discrete,
+        overlay 200ms allow-discrete;
+      opacity: 0;
+    }
+
+    .lightbox[open],
+    .lightbox[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      .lightbox[open],
+      .lightbox[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+</style>
+
+<script>
+  const CONTENT_SELECTOR = "img, button, figcaption, p";
+
+  const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+  const images = [...document.querySelectorAll<HTMLImageElement>("[data-project-content] img")];
+
+  if (dialog && images.length > 0) {
+    const image = dialog.querySelector<HTMLImageElement>("[data-lightbox-image]");
+    const caption = dialog.querySelector<HTMLElement>("[data-lightbox-caption]");
+    const counter = dialog.querySelector<HTMLElement>("[data-lightbox-counter]");
+    const stepButtons = [...dialog.querySelectorAll<HTMLButtonElement>("[data-lightbox-step]")];
+
+    let current = 0;
+
+    const show = (index: number) => {
+      const total = images.length;
+      current = (index + total) % total;
+
+      const source = images[current];
+      if (!source || !image) return;
+
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      if (caption) caption.textContent = source.alt;
+      if (counter) counter.textContent = `${current + 1} of ${total}`;
+    };
+
+    const open = (index: number) => {
+      show(index);
+      dialog.showModal();
+    };
+
+    stepButtons.forEach((button) => {
+      button.hidden = images.length < 2;
+      button.addEventListener("click", () => show(current + Number(button.dataset.lightboxStep)));
+    });
+
+    images.forEach((source, index) => {
+      source.tabIndex = 0;
+      source.setAttribute("role", "button");
+      source.setAttribute("aria-label", `Enlarge screenshot: ${source.alt}`);
+
+      source.addEventListener("click", () => open(index));
+      source.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+
+        event.preventDefault();
+        open(index);
+      });
+    });
+
+    dialog.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") show(current + 1);
+      if (event.key === "ArrowLeft") show(current - 1);
+    });
+
+    dialog.addEventListener("close", () => {
+      images[current]?.focus({ preventScroll: true });
+    });
+
+    const isEmptyArea = (target: EventTarget | null) =>
+      target instanceof Element && !target.closest(CONTENT_SELECTOR);
+
+    let pressedOnEmptyArea = false;
+
+    dialog.addEventListener("pointerdown", (event) => {
+      pressedOnEmptyArea = isEmptyArea(event.target);
+    });
+
+    dialog.addEventListener("pointerup", (event) => {
+      if (pressedOnEmptyArea && isEmptyArea(event.target)) dialog.close();
+    });
+  }
+</script>

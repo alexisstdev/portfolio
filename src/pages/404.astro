@@ -1,29 +1,24 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 ---
 
-<Layout title='404 Error page' description='The page you requested could not be found.'>
-  <div class='container notfound'>
-    <h1>404 Not Found</h1>
-    <p>The page you requested could not be found.</p>
-  </div>
+<Layout title="Page not found" description="The page you requested doesn’t exist.">
+  <section class="shell flex min-h-[70dvh] flex-col justify-center py-24">
+    <p class="text-display font-extrabold text-rule [font-stretch:125%]" aria-hidden="true">404</p>
+
+    <h1 class="mt-6 text-3xl font-bold [font-stretch:115%]">This page doesn’t exist</h1>
+
+    <p class="mt-3 max-w-[48ch] text-lg text-fog">
+      The link may be outdated, or the project was moved. Everything is still on the home page.
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href="/">
+        <Icon name="arrow-left" class="size-4" />
+        Go to the home page
+      </a>
+      <a class="btn btn-quiet" href="/#projects">See all projects</a>
+    </div>
+  </section>
 </Layout>
-
-<style>
-  .container {
-    margin: 0 auto;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .notfound > h1 {
-    font-size: var(--text-3xl);
-  }
-
-  .notfound > p {
-    font-size: var(--text-sm);
-  }
-</style>

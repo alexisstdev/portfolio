@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - '@astrojs/vercel@12.0.2'
+  - astro@7.5.2

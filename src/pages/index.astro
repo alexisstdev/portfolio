@@ -1,21 +1,16 @@
 ---
-import AboutMe from "../components/AboutMe.astro";
-import Contact from "../components/Contact.astro";
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
 import Experience from "../components/Experience.astro";
 import Projects from "../components/Projects.astro";
-import Techs from "../components/Techs.astro";
-import Layout from "../layouts/Layout.astro";
+import Skills from "../components/Skills.astro";
+import Contact from "../components/Contact.astro";
 ---
 
-<Layout
-  title="Alexis Sanmiguel"
-  description="Fullstack software developer with +1 year of experience, based in Nuevo Laredo Tamaulipas, Mexico. Passionate about creating user experiences and web applications"
->
-  <main>
-    <AboutMe />
-    <Experience />
-    <Projects />
-    <Techs />
-    <Contact />
-  </main>
+<Layout isHome>
+  <Hero />
+  <Experience />
+  <Projects />
+  <Skills />
+  <Contact />
 </Layout>

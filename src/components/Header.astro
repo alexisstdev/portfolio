@@ -1,0 +1,315 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { NAV_LINKS, SITE, SOCIAL_LINKS } from "../data/site";
+
+interface Props {
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+
+const sectionPrefix = isHome ? "" : "/";
+const homeHref = isHome ? "#top" : "/";
+---
+
+<header class="shell sticky top-3 z-40 mt-3">
+  <nav
+    aria-label="Main"
+    data-spy-list
+    class="flex h-14 items-center justify-between gap-4 rounded-2xl border border-rule/80 bg-deck/80 pr-2 pl-4 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.6)] backdrop-blur-md [scroll-target-group:auto]"
+  >
+    <a href={homeHref} class="rounded-md py-1" aria-label={`${SITE.name}, home`}>
+      <Logo />
+    </a>
+
+    <ul class="ml-auto hidden items-center md:flex">
+      {
+        NAV_LINKS.map((link) => (
+          <li>
+            <a class="nav-link" href={`${sectionPrefix}#${link.id}`}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <button
+        id="drawer-open"
+        type="button"
+        class="grid size-10 place-items-center rounded-xl text-paper transition-colors hover:bg-deck-raised md:hidden"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        <Icon name="menu" class="size-6" />
+      </button>
+    </div>
+  </nav>
+</header>
+
+<dialog id="nav-drawer" class="Drawer" aria-label="Site navigation" autofocus>
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet" aria-label="Mobile">
+      <div class="flex items-center justify-between">
+        <Logo />
+        <button
+          id="drawer-close"
+          type="button"
+          class="grid size-11 place-items-center rounded-xl text-paper hover:bg-deck-raised"
+          aria-label="Close menu"
+        >
+          <Icon name="close" class="size-6" />
+        </button>
+      </div>
+
+      <ul class="mt-10 flex flex-col">
+        {
+          NAV_LINKS.map((link) => (
+            <li>
+              <a
+                class="flex items-center justify-between border-b border-rule py-4 text-2xl font-semibold [font-stretch:115%] text-paper"
+                href={`${sectionPrefix}#${link.id}`}
+                data-drawer-link
+              >
+                {link.label}
+                <Icon name="arrow-right" class="size-5 text-fog" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="mt-auto flex flex-col gap-4 pt-10">
+        <div class="flex gap-2">
+          {
+            SOCIAL_LINKS.map((link) => (
+              <a
+                class="btn btn-quiet flex-1"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name={link.icon} class="size-5" />
+                {link.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </nav>
+  </div>
+</dialog>
+
+<style is:global>
+  .Drawer {
+    --drawer-width: min(22rem, 86dvw, 100dvw - 24px);
+    --drawer-backdrop: 0;
+
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+
+  .Drawer:modal {
+    overscroll-behavior: contain;
+  }
+
+  .Drawer::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(5 8 12);
+    opacity: calc(var(--drawer-backdrop) * 0.65);
+  }
+
+  .Drawer-scroller {
+    position: relative;
+    display: grid;
+    grid-template-columns: 100% var(--drawer-width);
+    height: 100%;
+    overflow-x: scroll;
+    overscroll-behavior: none;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .Drawer-scroller {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .Drawer-scroller::before {
+    content: "";
+    scroll-snap-align: start;
+  }
+
+  .Drawer-sheet {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    padding: 1.25rem 1.25rem 1.5rem;
+    background: var(--color-deck);
+    border-left: 1px solid var(--color-rule);
+    overflow-y: auto;
+    scroll-snap-align: end;
+    scrollbar-width: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @property --drawer-backdrop {
+      syntax: "<number>";
+      inherits: true;
+      initial-value: 0;
+    }
+
+    .Drawer {
+      timeline-scope: --drawer-fade;
+      animation: fade-drawer-backdrop linear both;
+      animation-timeline: --drawer-fade;
+    }
+
+    .Drawer-scroller {
+      scroll-timeline: --drawer-fade x;
+    }
+
+    @keyframes fade-drawer-backdrop {
+      0% {
+        --drawer-backdrop: 0;
+      }
+      100% {
+        --drawer-backdrop: 1;
+      }
+    }
+  }
+</style>
+
+<script>
+  const MEDIA_DESKTOP = "(min-width: 48rem)";
+  const SPY_FALLBACK_CLASS = "target-current";
+
+  const drawer = document.querySelector<HTMLDialogElement>("#nav-drawer");
+  const openButton = document.querySelector<HTMLButtonElement>("#drawer-open");
+  const closeButton = document.querySelector<HTMLButtonElement>("#drawer-close");
+  const scroller = drawer?.querySelector<HTMLElement>(".Drawer-scroller");
+  const sheet = drawer?.querySelector<HTMLElement>(".Drawer-sheet");
+
+  if (drawer && openButton && closeButton && scroller && sheet) {
+    const openDrawer = () => {
+      drawer.showModal();
+      closeButton.focus({ preventScroll: true });
+      scroller.scrollTo({ left: scroller.scrollWidth, behavior: "auto" });
+    };
+
+    const closeDrawer = () => {
+      scroller.scrollTo({ left: 0, behavior: "auto" });
+    };
+
+    const onDrawerClosed = () => {
+      if (!drawer.open) return;
+
+      drawer.close();
+      openButton.setAttribute("aria-expanded", "false");
+    };
+
+    const onDrawerOpened = () => {
+      openButton.setAttribute("aria-expanded", "true");
+    };
+
+    const visibleThreshold = 1 / window.innerWidth;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry) return;
+
+        if (entry.intersectionRatio < visibleThreshold) onDrawerClosed();
+        if (entry.intersectionRatio === 1) onDrawerOpened();
+      },
+      { root: drawer, threshold: [visibleThreshold, 1] },
+    );
+
+    observer.observe(sheet);
+
+    if (!CSS.supports("animation-timeline: scroll()")) {
+      scroller.addEventListener("scroll", () => {
+        const ratio = scroller.scrollLeft / sheet.offsetWidth;
+        drawer.style.setProperty("--drawer-backdrop", String(ratio));
+      });
+    }
+
+    openButton.addEventListener("click", openDrawer);
+    closeButton.addEventListener("click", closeDrawer);
+
+    drawer.addEventListener("click", (event) => {
+      if (event.target instanceof Node && !sheet.contains(event.target)) closeDrawer();
+    });
+
+    drawer.addEventListener("cancel", (event) => {
+      if (!event.cancelable) return;
+
+      event.preventDefault();
+      closeDrawer();
+    });
+
+    drawer.querySelectorAll<HTMLAnchorElement>("[data-drawer-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        drawer.close();
+        scroller.scrollTo({ left: 0, behavior: "instant" });
+        openButton.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    window.matchMedia(MEDIA_DESKTOP).addEventListener("change", (event) => {
+      if (event.matches && drawer.open) onDrawerClosed();
+    });
+  }
+
+  const spyList = document.querySelector<HTMLElement>("[data-spy-list]");
+  const spyLinks = [...(spyList?.querySelectorAll<HTMLAnchorElement>("a[href^='#']") ?? [])];
+
+  if (spyLinks.length > 0) {
+    const setCurrent = (current: HTMLAnchorElement | null) => {
+      spyLinks.forEach((link) => {
+        if (link === current) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+
+    if (CSS.supports("scroll-target-group: auto")) {
+      const sync = () => setCurrent(spyList?.querySelector("a:target-current") ?? null);
+
+      sync();
+      document.addEventListener("scrollend", sync);
+    } else {
+      const sections = spyLinks
+        .map((link) => document.querySelector<HTMLElement>(link.hash))
+        .filter((section): section is HTMLElement => section !== null);
+
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const current = spyLinks.find((link) => link.hash === `#${entry.target.id}`) ?? null;
+
+            spyLinks.forEach((link) => link.classList.toggle(SPY_FALLBACK_CLASS, link === current));
+            setCurrent(current);
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+      );
+
+      sections.forEach((section) => sectionObserver.observe(section));
+    }
+  }
+</script>

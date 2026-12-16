@@ -1,92 +1,75 @@
 ---
-import { EXPERIENCE_ITEMS } from "../data/ExperienceItems";
-import SectionContainer from "./SectionContainer.astro";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import { EXPERIENCE } from "../data/experience";
+import { SECTION_IDS } from "../data/site";
+import { formatMonth, isSameMonth, toIsoMonth } from "../utils/format";
 ---
 
-<SectionContainer title="Work Experience" id="experience">
-  {
-    EXPERIENCE_ITEMS.map((item) => {
-      return (
-        <article>
-          <div class="info">
-            <h1>{item.title}</h1>
-            <p class="role">{item.role}</p>
-            <p class="time">{item.time}</p>
+<Section id={SECTION_IDS.experience} title="Work Experience">
+  <ol class="relative">
+    {
+      EXPERIENCE.map((item) => {
+        const isCurrent = item.end === null;
+        const isSingleMonth = item.end !== null && isSameMonth(item.start, item.end);
+
+        return (
+          <li class="group relative grid gap-x-12 gap-y-3 pb-14 pl-8 last:pb-0 md:grid-cols-[13rem_minmax(0,1fr)] md:pl-0">
+            <div class="md:pt-1 md:text-right">
+            <p class="text-sm leading-6 text-fog">
+              <time datetime={toIsoMonth(item.start)}>{formatMonth(item.start)}</time>
+              {!isSingleMonth && (
+                <>
+                  <span aria-hidden="true"> - </span>
+                  <span class="visually-hidden"> to </span>
+                  {isCurrent ? (
+                    <span class="font-semibold text-signal">Present</span>
+                  ) : (
+                    item.end && <time datetime={toIsoMonth(item.end)}>{formatMonth(item.end)}</time>
+                  )}
+                </>
+              )}
+            </p>
+
+            <p class="mt-1 text-sm leading-5 font-medium text-paper/90">{item.role}</p>
           </div>
-          <div class="details">
-            <p>{item.description}</p>
-            <h3 class="tech-tags">Tech Stack</h3>
-            <p>{item.techStack.join(", ") + "."}</p>
-            <hr />
-          </div>
-        </article>
-      );
-    })
-  }
-</SectionContainer>
 
-<style>
-  article {
-    display: flex;
-    gap: 4rem;
-    margin-bottom: 2rem;
-  }
+            <div class="relative md:border-l md:border-rule md:pl-10 md:group-last:border-transparent">
+              <span
+                aria-hidden="true"
+                class:list={[
+                  "absolute top-2 -left-8 z-10 size-3 rounded-full md:-left-[6.5px]",
+                  isCurrent ? "bg-signal ring-4 ring-signal/15" : "border-2 border-fog/60 bg-night",
+                ]}
+              />
 
-  .info {
-    flex: 0.4;
-  }
+              <div class="grid gap-x-12 gap-y-5 xl:grid-cols-[minmax(0,1fr)_17rem]">
+                <div>
+                  <h3 class="text-xl font-bold [font-stretch:110%] sm:text-2xl">{item.title}</h3>
+                  <p class="mt-3 max-w-[68ch] leading-relaxed text-fog">{item.description}</p>
+                </div>
 
-  .info > h1 {
-    margin: 0;
-    font-size: var(--text-base);
-  }
+                <div>
+                  <h4 class="text-sm font-semibold text-paper">Tech Stack</h4>
+                  <p class="mt-2 text-sm leading-relaxed text-fog">{item.stack.join(", ") + "."}</p>
+                </div>
+              </div>
 
-  .details {
-    flex: 0.7;
-  }
+              {item.projectId && (
+                <a
+                  href={`/project/${item.projectId}`}
+                  class="mt-5 inline-flex items-center gap-2 font-semibold text-signal underline-offset-4 hover:underline"
+                >
+                  View more
+                  <Icon name="arrow-right" class="size-4" />
+                </a>
+              )}
+            </div>
 
-  .details > p {
-    margin-top: 0;
-  }
-
-  hr {
-    border-color: var(--text-secondary);
-    opacity: 0.6;
-    margin-top: 1rem;
-  }
-
-  .tech-tags {
-    color: var(--text-primary);
-    margin-top: 1rem;
-    font-size: var(--text-sm);
-  }
-
-  .role {
-    color: var(--text-primary);
-    margin-top: 0.5rem;
-    margin-bottom: -0.4rem;
-  }
-
-  .time {
-    font-size: var(--text-xs);
-    margin-top: 0;
-  }
-
-  @media only screen and (max-width: 768px) {
-    article {
-      gap: 0.75rem;
-      flex-direction: column;
-      align-items: stretch;
+            <span aria-hidden="true" class="absolute top-0 bottom-0 left-[5.5px] w-px bg-rule group-last:hidden md:hidden" />
+          </li>
+        );
+      })
     }
-
-    .info,
-    .details {
-      flex: none;
-      width: 100%;
-    }
-
-    .details > p {
-      overflow-wrap: anywhere;
-    }
-  }
-</style>
+  </ol>
+</Section>

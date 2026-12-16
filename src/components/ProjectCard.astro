@@ -1,0 +1,73 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { projectHref, type Project } from "../utils/projects";
+
+interface Props {
+  project: Project;
+  variant: "featured" | "compact";
+}
+
+const { project, variant } = Astro.props;
+const { data, id } = project;
+
+const isFeatured = variant === "featured";
+const titleId = `project-${id}-title`;
+---
+
+<article
+  aria-labelledby={titleId}
+  class:list={[
+    "group relative grid overflow-hidden rounded-2xl border border-rule bg-deck transition-colors duration-200 hover:border-[#3b495c] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-signal",
+    isFeatured && "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]",
+  ]}
+>
+  <div class:list={["relative overflow-hidden bg-deck-raised", isFeatured ? "aspect-[3/2] lg:aspect-auto lg:min-h-[26rem]" : "aspect-[16/10]"]}>
+    <Image
+      src={data.cover}
+      alt=""
+      widths={isFeatured ? [640, 960, 1400] : [480, 720]}
+      sizes={isFeatured
+        ? "(min-width: 76rem) 44rem, (min-width: 64rem) 58vw, 100vw"
+        : "(min-width: 76rem) 24rem, (min-width: 40rem) 50vw, 100vw"}
+      class="absolute inset-0 size-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
+          />
+  </div>
+
+  <div class:list={["flex flex-col", isFeatured ? "p-6 sm:p-8 lg:p-10" : "p-5 sm:p-6"]}>
+    <p class="text-sm text-fog">{data.category}</p>
+
+    <h3
+      id={titleId}
+      class:list={[
+        "mt-2 font-bold [font-stretch:115%] tracking-tight",
+        isFeatured ? "text-3xl sm:text-4xl" : "text-xl",
+      ]}
+    >
+      <a href={projectHref(id)} class="outline-none after:absolute after:inset-0 after:content-['']">
+        {data.title}
+      </a>
+    </h3>
+
+    <p class:list={["mt-3 leading-relaxed text-fog", isFeatured ? "text-lg" : "line-clamp-3"]}>
+      {data.summary}
+    </p>
+
+    <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Main technologies">
+      {
+        data.stack.slice(0, isFeatured ? 6 : 3).map((tech) => (
+          <li class="rounded-full border border-rule px-2.5 py-1 text-xs font-medium text-paper/85">{tech}</li>
+        ))
+      }
+    </ul>
+
+    {
+      isFeatured && (
+        <p aria-hidden="true" class="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-signal">
+          View more
+          <Icon name="arrow-right" class="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </p>
+      )
+    }
+  </div>
+</article>
