@@ -58,7 +58,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     start: { year: 2023, month: 1 },
     end: { year: 2024, month: 10 },
     description:
-      "Modify existing software developed in PowerBuilder to fix errors and optimize efficiency. Add new features, modules and functionalities. Generate detailed reports to document software changes and progress. Store, retrieve, and manipulate data from Microsoft SQL Server database.",
+      "Modified existing software developed in PowerBuilder to fix errors and optimize efficiency. Added new features, modules and functionalities. Generated detailed reports to document software changes and progress. Stored, retrieved, and manipulated data from Microsoft SQL Server database.",
     stack: ["Powerbuilder", "Microsoft SQL Server"],
   },
   {
